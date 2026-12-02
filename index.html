@@ -292,25 +292,25 @@ table.cmp tr.pick td{background:var(--blue-wash);font-weight:600}
       <div class="frame">
         <div class="bar"><i></i><i></i><i></i><span>검수 상세 화면</span></div>
         <div class="canvas">
-          <img src="assets/meetingfee-detail.jpg" alt="회의비 증빙 검수 상세 화면. 왼쪽에 회의록 원본 미리보기, 오른쪽에 추출 요약과 조건별 결과가 있다." width="1600" height="635" loading="lazy">
-          <span class="pin" style="left:3.2%;top:52%">1</span>
-          <span class="pin" style="left:93.5%;top:47%">2</span>
-          <span class="pin" style="left:57%;top:62%">3</span>
+          <img src="assets/meetingfee-detail.jpg" alt="회의비 증빙 검수 상세 화면. 왼쪽에 학생이 붙인 영수증 사진, 오른쪽에 영수증에서 읽은 결제 시각과 조건별 결과가 있다." width="1337" height="723" loading="lazy">
+          <span class="pin" style="left:26%;top:80%">1</span>
+          <span class="pin" style="left:79.5%;top:25.7%">2</span>
+          <span class="pin" style="left:87%;top:45.5%">3</span>
         </div>
       </div>
-      <figcaption><b>담당자가 믿고 쓸 수 있게, 판정의 근거를 한 화면에 두었습니다.</b></figcaption>
+      <figcaption><b>영수증 사진에서 읽은 시각이 그대로 판정의 근거가 됩니다.</b></figcaption>
       <ol class="legend">
-        <li><span class="k">1</span><span>학생이 낸 회의록을 원본 모양 그대로 보여 줍니다. 파일을 따로 열지 않아도 됩니다.</span></li>
-        <li><span class="k">2</span><span>조건 18개 가운데 걸린 것만 먼저 보입니다. 이 건은 미충족 1개, 충족 17개입니다.</span></li>
-        <li><span class="k">3</span><span>걸린 조건마다 찾은 값, 기준, 지침 원문을 함께 보여 줍니다. 판정이 틀렸으면 담당자가 바로 고칠 수 있습니다.</span></li>
+        <li><span class="k">1</span><span>학생이 회의록에 붙인 영수증 사진입니다. 손으로 들고 찍은 사진에서 거래 시각 19:46을 읽었습니다.</span></li>
+        <li><span class="k">2</span><span>읽은 값은 회의 시간, 금액, 인원과 함께 추출 요약에 모입니다. 담당자는 원본과 요약을 한 화면에서 대조합니다.</span></li>
+        <li><span class="k">3</span><span>회의가 18:30에 끝났고 결제는 76분 뒤라서 '회의 후 60분 이내' 조건에 걸렸습니다. 찾은 값, 기준, 지침 원문을 함께 보여 주고, 판정이 틀렸으면 담당자가 바로 고칩니다.</span></li>
       </ol>
-      <p class="masknote">화면의 팀과 이름은 시연용 가상 자료입니다.</p>
+      <p class="masknote">발표 시연에 쓴 화면입니다. 팀 이름, 메일 주소, 가게 정보는 흐리게 가렸습니다.</p>
     </figure>
 
     <section class="sec">
-      <h3><i>03</i>가장 어려웠던 문제</h3>
+      <h3><i>03</i>핵심 문제</h3>
       <div>
-        <p><b>메일을 서버로 가져오는 길을 여덟 번 만에 찾았습니다.</b></p>
+        <p><b>메일을 서버로 가져오는 길을 네 번 만에 찾았습니다.</b></p>
         <p>담당자가 쓰는 학교 메일은 외부에서 API로 읽을 수 없었고, 학교 라이선스의 자동화 도구에는 외부로 보내는 기능이 없었습니다. 메일을 받지 못하면 서비스 전체가 쓸모없어지는 상황이었습니다.</p>
         <p>막힌 방법을 하나씩 지워 가며, Outlook 규칙으로 메일을 넘기고 Power Automate와 Cloudflare Email Worker를 이어 서버까지 보내는 경로를 만들었습니다. 5일 동안 메일 86건을 받았고 처리 실패는 0건이었습니다.</p>
       </div>
@@ -501,7 +501,7 @@ table.cmp tr.pick td{background:var(--blue-wash);font-weight:600}
     </div>
 
     <section class="sec">
-      <h3><i>04</i>가장 어려웠던 문제</h3>
+      <h3><i>04</i>핵심 문제</h3>
       <div>
         <p><b>"재구매"를 무엇으로 셀지를 다시 정했습니다.</b></p>
         <p>제가 처음 만든 집계는 '주문이 2건 이상인 회원 수'였습니다. 만들고 보니 이 숫자로는 얼마 만에 다시 사는지, 같은 상품을 다시 사는지에 답할 수 없었습니다. 회원별 주문 수만 남고 날짜와 상품이 사라졌기 때문입니다.</p>
@@ -613,7 +613,7 @@ table.cmp tr.pick td{background:var(--blue-wash);font-weight:600}
     </figure>
 
     <section class="sec">
-      <h3><i>03</i>가장 어려웠던 문제</h3>
+      <h3><i>03</i>핵심 문제</h3>
       <div>
         <p><b>점수가 오른 까닭을 한 가지씩 떼어 확인했습니다.</b></p>
         <p>오답을 원인별로 나눠 보니 '정답 조항이 검색 후보에 없음'이 약 110문항으로 가장 많았습니다. 후보 6개 밖에 정답이 있으면 처음부터 맞힐 수 없으므로 후보를 20개로 넓혔습니다. 그런데 넓히기만 하면 함정 문항에서 비슷한 조항으로 답해 버렸습니다.</p>
