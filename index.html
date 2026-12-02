@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>박종희 · AX 엔지니어 포트폴리오</title>
+<meta name="description" content="현업의 반복 업무를 AI로 줄여 실제 업무에 쓰이게 만드는 개발자 박종희의 포트폴리오. 회의비 증빙 자동 검수 Agent, 쇼핑몰 데이터 대시보드, 민원 전화 AI 에이전트.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#12151c; --ink-2:#3b4252; --ink-3:#6b7385; --line:#e4e7ee; --line-2:#eef0f5;
+  --bg:#ffffff; --wash:#f6f8fc; --blue:#2350e0; --blue-ink:#1a3db0; --blue-wash:#eef3ff;
+  --ok:#0b7a53; --ok-wash:#e8f6f0; --warn:#a4560a; --warn-wash:#fdf3e4;
+  --w:920px; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:17px;line-height:1.72;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+
+/* 위쪽 길잡이 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.nav .me{font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-right:auto;white-space:nowrap}
+.nav a.lnk{font-size:14.5px;color:var(--ink-3);white-space:nowrap}
+.nav a.lnk:hover{color:var(--ink);text-decoration:none}
+.nav a.cta{font-size:14px;font-weight:600;color:#fff;background:var(--ink);padding:7px 14px;border-radius:999px}
+.nav a.cta:hover{text-decoration:none;background:var(--blue-ink)}
+
+/* 첫 화면 */
+.hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--blue-ink);margin:0 0 18px}
+.hero h1{font-size:clamp(30px,4.2vw,42px);line-height:1.22;letter-spacing:-.03em;font-weight:800;margin:0 0 22px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:19px;color:var(--ink-2);max-width:40em;margin:0 0 30px}
+.hero-in{display:grid;grid-template-columns:1fr 232px;gap:56px;align-items:center}
+.portrait{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--wash);box-shadow:0 24px 48px -30px rgba(18,21,28,.35)}
+.portrait img{display:block;width:100%;height:auto}
+.who{margin:0;border-top:1px solid var(--line)}
+.who div{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.who dt{font-size:13.5px;font-weight:600;color:var(--ink-3);padding-top:2px}
+.who dd{margin:0;font-size:16px;color:var(--ink-2)}
+.gal{display:grid;gap:26px;margin:8px 0 6px}
+.gal figure.shot{margin:0}
+.what{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:12px 0 0;padding:0;list-style:none}
+.what li{font-size:15.5px;color:var(--ink-2);line-height:1.6;padding-left:14px;position:relative}
+.what li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.what b{color:var(--ink);font-weight:700}
+.api{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--blue-ink);background:var(--blue-wash);padding:1px 6px;border-radius:5px;white-space:nowrap}
+
+/* 목차 */
+.toc{padding:44px 0;border-bottom:1px solid var(--line)}
+.toc h2{font-size:14px;letter-spacing:.06em;color:var(--ink-3);font-weight:600;margin:0 0 14px}
+.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:54px 1fr auto;gap:8px 18px;align-items:baseline;padding:18px 4px;color:var(--ink)}
+.toc a:hover{text-decoration:none;background:var(--wash)}
+.toc .n{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-weight:600}
+.toc .t{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.toc .t small{display:block;font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+.toc .r{font-size:14.5px;color:var(--blue-ink);font-weight:600;text-align:right;white-space:nowrap}
+
+/* 프로젝트 */
+.case{padding:76px 0 64px;border-bottom:1px solid var(--line)}
+.case-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:26px}
+.case-no{font-size:64px;line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
+.case-head h2{font-size:clamp(26px,3.6vw,36px);line-height:1.28;letter-spacing:-.025em;font-weight:800;margin:0;text-wrap:balance}
+.case-head .kind{grid-column:2;font-size:15px;color:var(--ink-3);margin:0}
+.outcome{background:var(--blue-wash);border-radius:var(--r);padding:20px 24px;font-size:18.5px;line-height:1.6;font-weight:600;letter-spacing:-.01em;color:#14275f;margin:0 0 22px}
+.outcome span{display:block;font-size:13.5px;font-weight:600;letter-spacing:.05em;color:var(--blue-ink);margin-bottom:6px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 40px}
+.meta div{padding:14px 16px 14px 0}
+.meta dt{font-size:13px;color:var(--ink-3);font-weight:600;letter-spacing:.03em}
+.meta dd{margin:2px 0 0;font-size:15.5px;color:var(--ink);line-height:1.5}
+
+.sec{display:grid;grid-template-columns:168px 1fr;gap:10px 32px;padding:26px 0;border-top:1px solid var(--line-2)}
+.sec:first-of-type{border-top:0}
+.sec>h3{font-size:15.5px;font-weight:700;letter-spacing:-.005em;margin:3px 0 0;color:var(--ink)}
+.sec>h3 i{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--blue-ink);letter-spacing:.06em;margin-bottom:3px}
+.sec p{margin:0 0 12px}
+.sec p:last-child{margin-bottom:0}
+.sec ul{margin:0;padding-left:1.15em}
+.sec li{margin:0 0 7px}
+.sec li::marker{color:var(--ink-3)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split>div{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.split h4{margin:0 0 8px;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:var(--ink-3)}
+.split .mine{border-color:#c9d6ff;background:#fafbff}
+.split .mine h4{color:var(--blue-ink)}
+.split ul{font-size:16px}
+
+/* 화면 */
+figure.shot{margin:34px 0 8px}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(18,21,28,.02),0 18px 40px -24px rgba(18,21,28,.22)}
+.bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:var(--wash);border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#d5d9e2}
+.bar span{margin-left:10px;font-size:12.5px;color:var(--ink-3)}
+.canvas{position:relative;line-height:0}
+.canvas img{width:100%;height:auto;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13.5px;font-weight:700;line-height:26px;text-align:center;box-shadow:0 0 0 4px rgba(35,80,224,.22)}
+figure.shot figcaption{margin-top:14px;font-size:15.5px;color:var(--ink-2)}
+figure.shot figcaption b{color:var(--ink)}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.legend li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.legend .k{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;line-height:22px;text-align:center;margin-top:2px}
+.masknote{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+
+/* 판단 기록 */
+.dec{border:1px solid var(--line);border-radius:var(--r);margin:0 0 14px;overflow:hidden}
+.dec>h4{margin:0;padding:14px 20px;font-size:17px;font-weight:700;letter-spacing:-.01em;background:var(--wash);border-bottom:1px solid var(--line)}
+.dec dl{margin:0;display:grid;grid-template-columns:104px 1fr}
+.dec dt,.dec dd{padding:12px 20px;border-top:1px solid var(--line-2);margin:0;font-size:16px}
+.dec dt{font-size:13.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;padding-right:0;padding-top:14px}
+.dec dl>dt:first-of-type,.dec dl>dt:first-of-type+dd{border-top:0}
+.dec dt.j{color:var(--blue-ink)}
+.dec dd.j{background:#fafbff}
+.dec dd.r{font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0 4px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--ink-3);font-weight:700;letter-spacing:.02em}
+table.cmp td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.cmp th.n{text-align:right}
+table.cmp tr.pick td{background:var(--blue-wash);font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:1px;margin-left:6px}
+.tag.ok{background:var(--ok-wash);color:var(--ok)}
+.tag.no{background:#f1f2f5;color:var(--ink-3)}
+
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.results div{padding:16px 18px;border-right:1px solid var(--line)}
+.results div:last-child{border-right:0}
+.results b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.results span{font-size:14px;color:var(--ink-3);line-height:1.5;display:block;margin-top:4px}
+.note{font-size:14.5px;color:var(--ink-3);margin-top:10px}
+
+/* 아래쪽 */
+.more{padding:64px 0;border-bottom:1px solid var(--line)}
+.more h2{font-size:26px;letter-spacing:-.02em;font-weight:800;margin:0 0 24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+.card .sub{font-size:14.5px;color:var(--ink-3);margin:0 0 10px}
+.card p{margin:0;font-size:16px;color:var(--ink-2)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:168px 1fr;gap:10px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:15.5px;font-weight:700}
+.row p,.row ul{margin:0;font-size:16px;color:var(--ink-2)}
+.row ul{list-style:none;padding:0}
+.row li{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.row li span{color:var(--ink-3);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink-2)}
+
+.end{padding:72px 0 96px}
+.end h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;line-height:1.3;font-weight:800;margin:0 0 20px;text-wrap:balance}
+.end .links{display:flex;flex-wrap:wrap;gap:10px}
+.end .links a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--ink);font-weight:600;font-size:16px}
+.end .links a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.end .links a:hover{text-decoration:none;border-color:var(--ink)}
+.end p.small{font-size:14px;color:var(--ink-3);margin-top:28px}
+
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .wrap{padding:0 16px}
+  .nav a.lnk{display:none}
+  .hero{padding:56px 0 40px}
+  .hero-in{grid-template-columns:1fr;gap:28px}
+  br.d{display:none}
+  .portrait{width:132px;order:-1}
+  .what{grid-template-columns:1fr}
+  .toc a{grid-template-columns:36px 1fr}
+  .toc .r{grid-column:2;text-align:left}
+  .case{padding:56px 0 44px}
+  .case-no{font-size:44px}
+  .meta{grid-template-columns:1fr 1fr}
+  .sec,.row{grid-template-columns:1fr;gap:6px}
+  .split,.grid2{grid-template-columns:1fr}
+  .dec dl{grid-template-columns:1fr}
+  .dec dt{padding-bottom:0;border-top:1px solid var(--line-2)}
+  .dec dd{border-top:0;padding-top:4px}
+  .results{grid-template-columns:1fr 1fr}
+  .results div:nth-child(2){border-right:0}
+  .results div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .pin{width:20px;height:20px;line-height:20px;font-size:11.5px;box-shadow:0 0 0 3px rgba(35,80,224,.22)}
+  table.cmp{font-size:14.5px}
+  table.cmp th,table.cmp td{padding:9px 6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .nav{position:static}
+  .case,.more{break-inside:auto}
+  .dec,figure.shot,.results,.split{break-inside:avoid}
+  .frame{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="me" href="#top">박종희</a>
+    <a class="lnk" href="#p1">회의비 검수 Agent</a>
+    <a class="lnk" href="#p2">쇼핑몰 대시보드</a>
+    <a class="lnk" href="#p3">민원 전화 에이전트</a>
+    <a class="lnk" href="#more">이력</a>
+    <a class="cta" href="#contact">연락하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow">AX ENGINEER · AI AGENT · BACKEND</p>
+      <h1>현업의 반복 업무를 AI로 줄이고,<br class="d"> <em>실제 업무에 쓰이게</em> 만듭니다.</h1>
+      <p class="lead">제가 만든 도구로 누군가의 하루 업무가 실제로 달라지는 순간을 가장 좋아합니다. AI를 잘 활용해 현업의 반복 업무를 줄이고, 만든 것이 사업의 결과로 이어지는 데까지 책임지는 개발자가 되고 싶습니다.</p>
+      <dl class="who">
+        <div><dt>이름</dt><dd>박종희</dd></div>
+        <div><dt>학교</dt><dd>전남대학교 빅데이터융합학과 · 소프트웨어공학 부전공 (2027년 2월 졸업 예정)</dd></div>
+        <div><dt>자격</dt><dd>정보처리기사 · SQLD · ADsP</dd></div>
+      </dl>
+    </div>
+    <figure class="portrait"><img src="assets/profile.jpg" alt="박종희 사진" width="413" height="531"></figure>
+  </div>
+</section>
+
+<nav class="toc" aria-label="프로젝트 목차">
+  <div class="wrap">
+    <h2>프로젝트 세 가지</h2>
+    <ol>
+      <li><a href="#p1"><span class="n">01</span><span class="t">회의비 증빙 자동 검수 Agent<small>개발자가 없는 교내 사업단의 검수 업무를 자동화</small></span><span class="r">담당자 실사용</span></a></li>
+      <li><a href="#p2"><span class="n">02</span><span class="t">CoreData, 쇼핑몰 데이터 분석 대시보드<small>뷰티 브랜드의 재구매를 숫자로 보여 주는 분석 서버</small></span><span class="r">경진대회 동상</span></a></li>
+      <li><a href="#p3"><span class="n">03</span><span class="t">사운드 로케이션, 민원 전화 AI 에이전트<small>가설을 세우고 재서 고른 조례 Q&amp;A 엔진과 음성 통화</small></span><span class="r">업스테이지 부문 1등</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ───────────── 01 ───────────── -->
+<article class="case" id="p1">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="case-no">01</div>
+      <h2>회의비 증빙 자동 검수 Agent</h2>
+      <p class="kind">Upstage · 전남대 LLMOps 부트캠프 팀 프로젝트</p>
+    </div>
+    <p class="outcome"><span>결과부터</span>담당자 두 분이 5일 동안 실제 업무에 썼습니다. 증빙 50건을 검수했고, 한 건을 처리하는 시간이 2분 30초에서 1분 30초로 줄었습니다.</p>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>2026.10 ~ 2026.11</dd></div>
+      <div><dt>내 역할</dt><dd>기획 · 백엔드 · 메일 연동</dd></div>
+      <div><dt>사용자</dt><dd>교내 사업단 담당자 2명</dd></div>
+      <div><dt>기술</dt><dd>FastAPI, LangGraph, Upstage Solar · Document OCR, Power Automate, Cloudflare Workers</dd></div>
+    </dl>
+
+    <section class="sec">
+      <h3><i>01</i>서비스 소개</h3>
+      <div>
+        <p>교내 사업단에는 학생 팀들이 보낸 회의록과 영수증이 메일로 수시로 들어옵니다. 담당자는 한 건씩 열어 날짜, 금액, 장소, 서명을 규정과 눈으로 대조합니다. 한 건은 간단하지만 건수가 많고 놓치면 안 되는 항목이 여럿입니다.</p>
+        <p>이 서비스는 메일을 받아 증빙을 읽고, 규정 조건 18개와 대조해 적합 · 보완 · 부적합을 판정하고, 학생에게 보낼 회신 초안까지 만듭니다. 담당자는 걸린 항목만 확인하면 됩니다.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>02</i>내가 맡은 역할</h3>
+      <div class="split">
+        <div class="mine">
+          <h4>내가 한 일</h4>
+          <ul>
+            <li>근로장학생으로 일하던 사업단의 이 업무를 프로젝트 주제로 제안하고, 담당자께 직접 설명드려 허락을 받음</li>
+            <li>담당자의 검수 과정을 처음부터 끝까지 따라가며 반복되는 판단을 조건으로 정리</li>
+            <li>메일 수집 경로와 백엔드 구현, 판정 흐름 설계</li>
+            <li>5일 운영 동안 틀린 판정의 원인을 찾아 수정</li>
+          </ul>
+        </div>
+        <div>
+          <h4>팀이 함께 한 일</h4>
+          <ul>
+            <li>검수 화면(프런트엔드)</li>
+            <li>공고문에서 조건을 뽑는 에이전트</li>
+            <li>발표와 평가 자료</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <figure class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>검수 상세 화면</span></div>
+        <div class="canvas">
+          <img src="assets/meetingfee-detail.jpg" alt="회의비 증빙 검수 상세 화면. 왼쪽에 회의록 원본 미리보기, 오른쪽에 추출 요약과 조건별 결과가 있다." width="1600" height="635" loading="lazy">
+          <span class="pin" style="left:3.2%;top:52%">1</span>
+          <span class="pin" style="left:93.5%;top:47%">2</span>
+          <span class="pin" style="left:57%;top:62%">3</span>
+        </div>
+      </div>
+      <figcaption><b>담당자가 믿고 쓸 수 있게, 판정의 근거를 한 화면에 두었습니다.</b></figcaption>
+      <ol class="legend">
+        <li><span class="k">1</span><span>학생이 낸 회의록을 원본 모양 그대로 보여 줍니다. 파일을 따로 열지 않아도 됩니다.</span></li>
+        <li><span class="k">2</span><span>조건 18개 가운데 걸린 것만 먼저 보입니다. 이 건은 미충족 1개, 충족 17개입니다.</span></li>
+        <li><span class="k">3</span><span>걸린 조건마다 찾은 값, 기준, 지침 원문을 함께 보여 줍니다. 판정이 틀렸으면 담당자가 바로 고칠 수 있습니다.</span></li>
+      </ol>
+      <p class="masknote">화면의 팀과 이름은 시연용 가상 자료입니다.</p>
+    </figure>
+
+    <section class="sec">
+      <h3><i>03</i>끝까지 파고든 점</h3>
+      <div>
+        <p><b>메일을 서버로 가져오는 길을 여덟 번 만에 찾았습니다.</b></p>
+        <p>담당자가 쓰는 학교 메일은 외부에서 API로 읽을 수 없었고, 학교 라이선스의 자동화 도구에는 외부로 보내는 기능이 없었습니다. 메일을 받지 못하면 서비스 전체가 쓸모없어지는 상황이었습니다.</p>
+        <p>막힌 방법을 하나씩 지워 가며, Outlook 규칙으로 메일을 넘기고 Power Automate와 Cloudflare Email Worker를 이어 서버까지 보내는 경로를 만들었습니다. 5일 동안 메일 86건을 받았고 처리 실패는 0건이었습니다.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>04</i>이렇게 생각하고 고쳤습니다</h3>
+      <div>
+        <div class="dec">
+          <h4>판정을 AI에 다 맡기지 않았습니다</h4>
+          <dl>
+            <dt>문제</dt><dd>LLM에 판정을 모두 맡기면 날짜와 금액 계산이 틀릴 수 있습니다. 한 번이라도 틀리면 담당자는 결과를 믿지 못하고 전부 다시 확인하게 됩니다.</dd>
+            <dt class="j">내 판단</dt><dd class="j">답이 하나로 정해지는 일과 의미를 읽어야 하는 일은 맡길 곳이 다르다고 보았습니다.</dd>
+            <dt>바꾼 것</dt><dd>날짜 · 시각 · 금액 · 지역은 코드가 계산하고, 주류 여부나 회의 내용의 구체성 같은 의미 판단만 LLM이 맡습니다. 애매한 건은 '확인필요'로 담당자에게 넘깁니다.</dd>
+            <dt>결과</dt><dd class="r">담당자가 확인한 20건 가운데 판정이 어긋난 것은 1건 (담당자 인터뷰 기준)</dd>
+          </dl>
+        </div>
+        <div class="dec">
+          <h4>영수증 사진만 꺼내 한 번 더 읽게 했습니다</h4>
+          <dl>
+            <dt>문제</dt><dd>운영 중, 문서에 작게 붙은 영수증 사진에서 거래일을 10월 29일이 아닌 19일로, 80,000원을 77,945원으로 읽었습니다. 정상 증빙이 부적합으로 판정됐습니다.</dd>
+            <dt class="j">내 판단</dt><dd class="j">문서 전체를 한 번에 읽으면 작은 사진의 숫자가 뭉개진다고 보았습니다. 원래는 값이 비었을 때만 사진을 다시 읽었는데, 틀린 값이 채워져 있으면 그 방법으로는 잡을 수 없었습니다.</dd>
+            <dt>바꾼 것</dt><dd>영수증 사진이 있으면 늘 원본 해상도로 꺼내 한 번 더 읽고, 그 값을 먼저 쓰도록 바꿨습니다.</dd>
+            <dt>결과</dt><dd class="r">해당 건의 거래일 · 금액 · 승인번호 · 카드번호가 모두 영수증과 일치</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <figure class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>검수 목록 화면</span></div>
+        <div class="canvas">
+          <img src="assets/meetingfee-list.jpg" alt="회의비 증빙 검수 목록 화면. 팀별 증빙과 AI 판정, 걸린 항목이 표로 나온다." width="1600" height="737" loading="lazy">
+          <span class="pin" style="left:57%;top:27%">1</span>
+          <span class="pin" style="left:52%;top:45%">2</span>
+        </div>
+      </div>
+      <figcaption><b>무엇부터 볼지 정해 주는 목록입니다.</b></figcaption>
+      <ol class="legend">
+        <li><span class="k">1</span><span>보완필요와 부적합 건수를 위에 모아, 손이 가야 하는 건부터 보이게 했습니다.</span></li>
+        <li><span class="k">2</span><span>건마다 AI 판정과 걸린 항목을 한 줄로 보여 줍니다. 적합 건은 열어 보지 않고 넘어갈 수 있습니다.</span></li>
+      </ol>
+    </figure>
+
+    <section class="sec">
+      <h3><i>05</i>결과</h3>
+      <div>
+        <div class="results">
+          <div><b class="num">5일</b><span>담당자 두 분이 실제 업무에 사용</span></div>
+          <div><b class="num">50건</b><span>검수한 회의비 증빙</span></div>
+          <div><b class="num">약 40%</b><span>건당 처리 시간 단축 (2분 30초 → 1분 30초)</span></div>
+          <div><b class="num">20건 중 1건</b><span>담당자가 확인한 건 가운데 오판</span></div>
+        </div>
+        <p class="note">처리 시간과 오판 수는 화면 기록이 아니라 담당자 인터뷰로 확인한 값입니다. 두 분 모두 계속 쓰고 싶다고 하셨습니다.</p>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- ───────────── 02 ───────────── -->
+<article class="case" id="p2">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="case-no">02</div>
+      <h2>CoreData, 쇼핑몰 데이터 분석 대시보드</h2>
+      <p class="kind">한국연구재단 WE-Meet 일경험 프로젝트 · 팀 성장통 (4명)</p>
+    </div>
+    <p class="outcome"><span>결과부터</span>상품, 고객, 리뷰, 재구매 네 화면의 숫자와 그래프를 내려 주는 백엔드 전체를 맡아 만들었습니다. 2025년도 산학협력프로젝트 경진대회 동상을 받았습니다.</p>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>2025.08 ~ 2026.01</dd></div>
+      <div><dt>내 역할</dt><dd>백엔드 전반 (DB 설계 · 인증 · 분석 API)</dd></div>
+      <div><dt>데이터</dt><dd>실제 뷰티 브랜드의 Cafe24 쇼핑몰</dd></div>
+      <div><dt>기술</dt><dd>FastAPI, SQLAlchemy, MySQL, AWS RDS</dd></div>
+    </dl>
+
+    <section class="sec">
+      <h3><i>01</i>서비스 소개</h3>
+      <div>
+        <p>쇼핑몰 운영자는 어떤 상품이 다시 팔리는지, 고객이 얼마 만에 돌아오는지 알고 싶어 합니다. 그런데 쇼핑몰 관리 화면만으로는 이런 숫자를 보기 어렵습니다.</p>
+        <p>CoreData는 실제 뷰티 브랜드의 주문 · 고객 · 리뷰 데이터를 받아 상품, 고객, 리뷰, 재구매를 분석해 보여 주는 대시보드입니다.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>02</i>내가 맡은 역할</h3>
+      <div class="split">
+        <div class="mine">
+          <h4>내가 한 일</h4>
+          <ul>
+            <li>테이블 9개의 DB 스키마를 설계하고 AWS RDS에 구축</li>
+            <li>상품 · 고객 · 리뷰 · 재구매 · 계정 관리, 다섯 묶음의 분석 API 17개</li>
+            <li>회원가입, 로그인, 토큰 재발급</li>
+            <li>화면의 그래프와 숫자에 쓰이는 집계 SQL 전부</li>
+          </ul>
+        </div>
+        <div>
+          <h4>팀이 함께 한 일</h4>
+          <ul>
+            <li>대시보드 화면(프런트엔드)</li>
+            <li>쇼핑몰 데이터 수집 파이프라인</li>
+            <li>기획과 브랜드 협의</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>03</i>화면과 내가 만든 계산</h3>
+      <div>
+        <p>화면은 프런트엔드 팀원이 그렸고, 화면에 나오는 숫자와 그래프의 계산은 제가 만든 API가 내려 줍니다. 네 화면을 차례로 보여 드립니다.</p>
+      </div>
+    </section>
+
+    <div class="gal">
+      <figure class="shot">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>상품 분석</span></div>
+          <div class="canvas"><img src="assets/coredata-product.jpg" alt="상품 분석 화면. 상품 목록, 기간 선택, 매출액과 판매 수와 구매자 수 카드, 일별 판매 수 막대그래프가 있다." width="1600" height="929" loading="lazy"></div>
+        </div>
+        <figcaption><b>상품 분석.</b> 어떤 상품이 언제 얼마나 팔렸는지 봅니다.</figcaption>
+        <ul class="what">
+          <li><b>상품 목록</b> 상품명, 분류, 가격, 재고 <span class="api">/products</span></li>
+          <li><b>요약 카드</b> 고른 기간의 총 매출액, 판매 수, 구매자 수 <span class="api">/stats</span></li>
+          <li><b>일별 판매 막대그래프</b> 날짜별 판매 수 추이 <span class="api">/chart/trend</span></li>
+          <li><b>기간 선택</b> 최근 7일, 30일, 90일이나 직접 고른 날짜로 다시 집계</li>
+        </ul>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>고객 분석</span></div>
+          <div class="canvas"><img src="assets/coredata-customer.jpg" alt="고객 분석 화면. 고객 등급 분포 막대그래프와 포인트 상위 고객 목록이 있다." width="1600" height="517" loading="lazy"></div>
+        </div>
+        <figcaption><b>고객 분석.</b> 주요 고객이 누구인지 빠르게 찾습니다.</figcaption>
+        <ul class="what">
+          <li><b>등급 분포 막대그래프</b> VVIP, VIP, 일반 고객 수와 비율 <span class="api">/grades</span></li>
+          <li><b>포인트 상위 고객</b> 보유 포인트가 많은 순서로 세 명</li>
+          <li><b>주요 고객 목록</b> 등급으로 거르고 최근 구매순, 구매 횟수순, 포인트순으로 정렬 <span class="api">/list</span></li>
+          <li><b>고객 이름</b> 회원 ID 대신 최근 주문의 주문자 이름을 찾아 보여 주도록 고침</li>
+        </ul>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>리뷰 분석</span></div>
+          <div class="canvas"><img src="assets/coredata-review.jpg" alt="리뷰 분석 화면. 부정 리뷰 상위 세 건과 리뷰 키워드 워드클라우드가 있다." width="1600" height="709" loading="lazy"></div>
+        </div>
+        <figcaption><b>리뷰 분석.</b> 고객이 상품을 어떻게 말하는지 한눈에 봅니다.</figcaption>
+        <ul class="what">
+          <li><b>부정 리뷰 Top 3</b> 평점이 낮은 리뷰를 먼저 보여 줌 <span class="api">/stats</span></li>
+          <li><b>키워드 워드클라우드</b> 리뷰 글에서 키워드를 뽑아 많이 나온 순서로 크기를 정함 <span class="api">/review-keywords</span></li>
+          <li><b>키워드 추출</b> 형태소 분석기 없이 정규표현식으로 구현하고, 너무 흔한 성분 · 홍보 낱말은 걸러 냄</li>
+          <li><b>전체 리뷰 목록</b> 평점별로 거르기 <span class="api">/list</span></li>
+        </ul>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>재구매 분석</span></div>
+          <div class="canvas">
+            <img src="assets/coredata-repurchase.jpg" alt="재구매 분석 화면. 상품 목록 아래에 총 재구매 수, 평균 재구매율, 재구매까지 걸린 기간, 동일 상품 재구매 비율, 재구매 고객 매출 기여도가 나온다." width="1600" height="651" loading="lazy">
+            <span class="pin" style="left:1.6%;top:44%">1</span>
+            <span class="pin" style="left:1.6%;top:89%">2</span>
+          </div>
+        </div>
+        <figcaption><b>재구매 분석.</b> 가장 오래 붙잡은 화면입니다.</figcaption>
+        <ol class="legend">
+          <li><span class="k">1</span><span>상품을 고르면 그 상품의 재구매만 다시 계산합니다. 용량이나 구성만 다른 상품은 한 상품군으로 묶어 셉니다.</span></li>
+          <li><span class="k">2</span><span>재구매 지표 다섯 가지입니다. 총 재구매 수, 평균 재구매율, 재구매까지 걸린 기간, 동일 상품 재구매 비율, 재구매 고객의 매출 기여도. 모두 '앞선 구매와 뒤의 구매의 쌍'에서 계산합니다.</span></li>
+        </ol>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span>재구매 고객 상세</span></div>
+          <div class="canvas"><img src="assets/coredata-repurchase-detail.jpg" alt="재구매 고객 상세 화면. 고객이 다시 산 상품의 가로 막대그래프와 배송지 분포 도넛 그래프가 있다." width="1600" height="843" loading="lazy"></div>
+        </div>
+        <figcaption><b>재구매 고객 상세.</b> 고객 한 명을 고르면 무엇을 다시 샀는지 보여 줍니다.</figcaption>
+        <ul class="what">
+          <li><b>재구매 상품 막대그래프</b> 그 고객이 상품별로 몇 번 샀는지 <span class="api">/customer/{id}/detail</span></li>
+          <li><b>배송지 도넛 그래프</b> 주문을 어느 주소로 받았는지 시 · 구 · 동 단위 분포</li>
+          <li><b>요약</b> 구매 횟수, 재구매 평균 간격, 등급, 보유 포인트</li>
+          <li><b>고친 것</b> 한 상품이 여러 줄로 나오던 오류를 횟수와 구매일을 합쳐 바로잡음</li>
+        </ul>
+      </figure>
+      <p class="masknote">브랜드 이름, 계정 이름, 고객 이름, 주소, 상품명 일부는 흐리게 가렸습니다.</p>
+    </div>
+
+    <section class="sec">
+      <h3><i>04</i>끝까지 파고든 점</h3>
+      <div>
+        <p><b>"재구매"를    <section class="sec">
+      <h3><i>03</i>끝까지 파고든 점</h3>
+      <div>
+        <p><b>"재구매"를 무엇으로 셀지를 다시 정했습니다.</b></p>
+        <p>제가 처음 만든 집계는 '주문이 2건 이상인 회원 수'였습니다. 만들고 보니 이 숫자로는 얼마 만에 다시 사는지, 같은 상품을 다시 사는지에 답할 수 없었습니다. 회원별 주문 수만 남고 날짜와 상품이 사라졌기 때문입니다.</p>
+        <p>재구매를 고객 수가 아니라 같은 고객의 <b>앞선 구매와 뒤의 구매의 쌍</b>으로 다시 정의하고 SQL을 처음부터 다시 썼습니다. 그 과정에서 '총 재구매 수' 칸에 고객 수가 들어가 있던 제 집계 오류도 찾아 고쳤습니다.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>05</i>이렇게 생각하고 고쳤습니다</h3>
+      <div>
+        <div class="dec">
+          <h4>세는 단위를 고객에서 구매 쌍으로</h4>
+          <dl>
+            <dt>문제</dt><dd>'주문 2건 이상 회원 수'로는 재구매 기간과 동일 상품 여부를 계산할 수 없었습니다.</dd>
+            <dt class="j">내 판단</dt><dd class="j">지표를 계산하기 전에 지표의 정의가 먼저라고 보았습니다. 운영자가 보는 숫자 하나가 틀리면 그 위의 판단도 틀립니다.</dd>
+            <dt>바꾼 것</dt><dd>같은 고객의 앞선 구매와 뒤의 구매를 쌍으로 묶고, 쌍마다 구매 간격을 계산해 같은 상품 재구매와 다른 상품 재구매로 나눴습니다.</dd>
+            <dt>결과</dt><dd class="r">총 재구매 수, 재구매율, 평균 재구매 기간, 동일 상품 재구매 비율, 매출 기여도 다섯 지표를 제공</dd>
+          </dl>
+        </div>
+        <div class="dec">
+          <h4>실제 데이터는 그대로 쓸 수 없었습니다</h4>
+          <dl>
+            <dt>문제</dt><dd>용량이나 구성만 다른 같은 제품이 서로 다른 상품으로 등록되어 있었고, 비회원 주문은 한 사람의 주문으로 이어지지 않았습니다.</dd>
+            <dt class="j">내 판단</dt><dd class="j">이대로 계산하면 같은 상품을 다시 산 고객이 다른 상품을 산 것으로, 한 사람이 여러 사람으로 세어진다고 보았습니다.</dd>
+            <dt>바꾼 것</dt><dd>비슷한 상품은 대표 상품군 10개로 묶고, 비회원은 주문자 이름과 주소를 합친 값으로 식별자를 만들어 주문을 이었습니다.</dd>
+            <dt>결과</dt><dd class="r">회원과 비회원을 같은 기준으로 세는 재구매 지표</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="sec">
+      <h3><i>06</i>결과</h3>
+      <div>
+        <div class="results">
+          <div><b class="num">17개</b><span>직접 만든 분석 API</span></div>
+          <div><b class="num">9개</b><span>직접 설계한 테이블</span></div>
+          <div><b class="num">5종</b><span>재구매 지표</span></div>
+          <div><b>동상</b><span>2025년도 산학협력프로젝트 경진대회</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- ───────────── 03 ───────────── -->
+<article class="case" id="p3">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="case-no">03</div>
+      <h2>사운드 로케이션, 민원 전화 상담사를 돕는 AI 에이전트</h2>
+      <p class="kind">2026 첨단산업 인재양성 AI 부트캠프 경진대회 · 팀 GG (4명) · 업스테이지 부문 1등</p>
+    </div>
+    <p class="outcome"><span>결과부터</span>검색 후보를 넓히고 '없으면 답하지 않는' 단계를 더해, 조례 Q&amp;A 엔진의 팀 평가 점수를 67.7점에서 78.3점으로 올렸습니다. 이 구성이 팀의 기준선으로 채택됐습니다.</p>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>2026.10 ~ 2026.11</dd></div>
+      <div><dt>내 역할</dt><dd>조례 Q&amp;A 엔진 실험 · 음성 통화(STT · TTS)</dd></div>
+      <div><dt>대상</dt><dd>120 다산콜센터 같은 민원 전화 상담</dd></div>
+      <div><dt>기술</dt><dd>Python, FastAPI, Upstage Solar, ElevenLabs, AWS</dd></div>
+    </dl>
+
+    <section class="sec">
+      <h3><i>01</i>서비스 소개</h3>
+      <div>
+        <p>119나 112와 달리 일반 민원 전화는 건 사람의 위치를 받을 수 없습니다. 상담사는 민원인의 말만 듣고 자리를 찾아야 합니다.</p>
+        <p>이 서비스는 통화에서 위치 단서를 읽어 지도 위 범위를 좁히고, 서울시 조례 6종에서 근거 조항과 담당 부서를 찾아 접수 카드를 만듭니다.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>02</i>내가 맡은 역할</h3>
+      <div class="split">
+        <div class="mine">
+          <h4>내가 한 일</h4>
+          <ul>
+            <li>조례 Q&amp;A 엔진의 가설 실험 세 주기 (후보 넓히기, 조례 통째로 읽기, 근거 빠짐없이 들기)</li>
+            <li>실시간 음성 통화: STT와 TTS 연동, 아이폰 통화</li>
+            <li>본선 발표의 질문 방어 일부</li>
+          </ul>
+        </div>
+        <div>
+          <h4>팀이 함께 한 일</h4>
+          <ul>
+            <li>통화에서 위치를 좁히는 로직과 지도 화면</li>
+            <li>엔진 전체 흐름과 평가 체계 (PM)</li>
+            <li>발표</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <figure class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>상담 화면 (시연용)</span></div>
+        <div class="canvas">
+          <img src="assets/soundlocation-call.jpg" alt="민원 위치 확인 상담 화면. 왼쪽에 실시간 받아 적기, 가운데에 위치 범위 지도, 위에 조례 근거 답, 오른쪽에 접수 카드가 있다." width="1600" height="900" loading="lazy">
+          <span class="pin" style="left:1.4%;top:9%">1</span>
+          <span class="pin" style="left:47.3%;top:9%">2</span>
+        </div>
+      </div>
+      <figcaption><b>화면에서 제가 맡은 두 자리입니다.</b></figcaption>
+      <ol class="legend">
+        <li><span class="k">1</span><span>실시간 받아 적기. 민원인의 말을 STT로 글로 바꾸고, 안내는 TTS로 읽어 줍니다.</span></li>
+        <li><span class="k">2</span><span>조례 근거 답. 민원인이 물은 것을 조례 6종에서 찾아 조항과 함께 보여 줍니다. 관련 조항이 없으면 '확인 불가'로 답합니다.</span></li>
+      </ol>
+      <p class="masknote">통화와 질문 흐름은 팀이 공개 자료와 조례 원문으로 만든 가상의 흐름입니다.</p>
+    </figure>
+
+    <section class="sec">
+      <h3><i>03</i>끝까지 파고든 점</h3>
+      <div>
+        <p><b>점수가 오른 까닭을 한 가지씩 떼어 확인했습니다.</b></p>
+        <p>오답을 원인별로 나눠 보니 '정답 조항이 검색 후보에 없음'이 약 110문항으로 가장 많았습니다. 후보 6개 밖에 정답이 있으면 처음부터 맞힐 수 없으므로 후보를 20개로 넓혔습니다. 그런데 넓히기만 하면 함정 문항에서 비슷한 조항으로 답해 버렸습니다.</p>
+        <table class="cmp">
+          <thead><tr><th>시험한 구성</th><th class="n">전체 점수</th><th class="n">함정 문항</th><th>판단</th></tr></thead>
+          <tbody>
+            <tr><td>출발 판 (후보 6개)</td><td class="n">67.7</td><td class="n">85.7</td><td>기준</td></tr>
+            <tr><td>후보 20개를 그대로 넘김</td><td class="n">70.7</td><td class="n">81.0</td><td>버림<span class="tag no">함정에서 틀림</span></td></tr>
+            <tr><td>먼저 추리기, 없어도 앞의 것으로 답</td><td class="n">75.8</td><td class="n">79.8</td><td>버림<span class="tag no">함정에서 틀림</span></td></tr>
+            <tr class="pick"><td>먼저 추리기, 없으면 '확인 불가'</td><td class="n">78.3</td><td class="n">90.5</td><td>채택<span class="tag ok">팀 기준선</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">661문항을 구성마다 두 번씩 잰 팀 개발용 평가입니다. 대회의 비공개 채점 점수가 아닙니다.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>04</i>이렇게 생각하고 고쳤습니다</h3>
+      <div>
+        <div class="dec">
+          <h4>100문항의 결과를 믿지 않기로 했습니다</h4>
+          <dl>
+            <dt>문제</dt><dd>100문항 표본에서는 프롬프트만 바꿔도 5.9점이 올랐습니다. 전체 문항으로 다시 재니 0.5점이었습니다.</dd>
+            <dt class="j">내 판단</dt><dd class="j">표본이 작으면 흔들림을 효과로 착각한다고 보았습니다. 오른 까닭을 나눠 보려면 같은 조건으로 전체를 재야 합니다.</dd>
+            <dt>바꾼 것</dt><dd>그 뒤 모든 실험을 전체 문항으로, 켠 판과 끈 판을 같은 날 두 번씩 쟀습니다. 기준에 못 미친 실험도 숫자를 그대로 남겼습니다.</dd>
+            <dt>결과</dt><dd class="r">후보에 정답이 없던 문항이 약 110개에서 35개로 줄어든 것을 확인</dd>
+          </dl>
+        </div>
+        <div class="dec">
+          <h4>아이폰에서 마이크가 끊기는 문제</h4>
+          <dl>
+            <dt>문제</dt><dd>최종 제출 이틀 전 음성 통화를 붙였는데, 아이폰에서는 AI 음성이 한두 번 나온 뒤 마이크 입력이 끊겼습니다.</dd>
+            <dt class="j">내 판단</dt><dd class="j">AI 음성을 별도 재생기로 틀면 아이폰이 마이크 쪽 오디오를 멈춘다고 보았습니다.</dd>
+            <dt>바꾼 것</dt><dd>마이크와 AI 음성을 같은 오디오 컨텍스트로 처리하도록 바꿨습니다. 지명이 틀리게 받아써지는 문제는 STT에 지명 목록을 넘겨 풀었습니다.</dd>
+            <dt>결과</dt><dd class="r">아이폰으로 통화 한 통을 끝까지 완료</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3><i>05</i>결과</h3>
+      <div>
+        <div class="results">
+          <div><b class="num">+10.6점</b><span>엔진 평가 (67.7 → 78.3)</span></div>
+          <div><b class="num">110 → 35</b><span>후보에 정답이 없던 문항</span></div>
+          <div><b class="num">661문항</b><span>구성마다 두 번씩 측정</span></div>
+          <div><b>1등</b><span>업스테이지 부문 (팀 GG)</span></div>
+        </div>
+        <p class="note">코드와 실험 기록: <a href="https://github.com/team-gg-aibc/aibc2026-gg">github.com/team-gg-aibc/aibc2026-gg</a></p>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- ───────────── 이력 ───────────── -->
+<section class="more" id="more">
+  <div class="wrap">
+    <h2>그 밖의 경험과 이력</h2>
+    <div class="grid2" style="margin-bottom:28px">
+      <div class="card">
+        <h3>(수)복지용구의료기 현장실습</h3>
+        <p class="sub">2025.06 ~ 2025.08 · 인턴 (8주, 184시간)</p>
+        <p>사내 기획자에게 기획 내용을 듣고, 일정 공유 · 출퇴근 기록 · 연차 관리를 담은 사내 업무 협업툴 MVP를 처음부터 구현까지 맡았습니다. 기획 의도에 맞도록 결과물을 고쳐 가며 완성했습니다. Go, Vue.js, MySQL</p>
+      </div>
+      <div class="card">
+        <h3>Upstage · 전남대 LLMOps 부트캠프</h3>
+        <p class="sub">2026.09 ~ 2026.11 · 105시간</p>
+        <p>에이전트 설계, 도구 호출과 MCP, RAG, 메모리, 평가, 운영을 배웠습니다. 팀 프로젝트로 회의비 증빙 자동 검수 Agent를 만들었습니다.</p>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <h3>기술</h3>
+        <div>
+          <p style="margin-bottom:8px;font-size:14.5px;color:var(--ink-3)">AI · 에이전트</p>
+          <div class="chips" style="margin-bottom:12px"><span>LangGraph</span><span>LangChain</span><span>RAG</span><span>Upstage Solar</span><span>STT · TTS</span></div>
+          <p style="margin-bottom:8px;font-size:14.5px;color:var(--ink-3)">백엔드 · 데이터</p>
+          <div class="chips" style="margin-bottom:12px"><span>Python</span><span>FastAPI</span><span>SQL</span><span>MySQL</span><span>SQLAlchemy</span><span>JavaScript</span></div>
+          <p style="margin-bottom:8px;font-size:14.5px;color:var(--ink-3)">연동 · 운영</p>
+          <div class="chips"><span>Power Automate</span><span>Cloudflare Workers</span><span>AWS</span><span>Docker</span><span>GitHub</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <h3>수상</h3>
+        <ul>
+          <li>2025년도 산학협력프로젝트 경진대회 동상 <span>2026.02</span></li>
+          <li>2025 대학생 소셜벤처 아이디어 공모전 우수상 <span>2025.11</span></li>
+          <li>제1회 데이터 분석 경진대회 장려상 (KDISS · SAS) <span>2025.05</span></li>
+        </ul>
+      </div>
+      <div class="row">
+        <h3>자격 · 어학</h3>
+        <ul>
+          <li>정보처리기사 <span>2026.06</span></li>
+          <li>SQL 개발자 (SQLD) <span>2025.06</span></li>
+          <li>데이터분석 준전문가 (ADsP) <span>2025.03</span></li>
+          <li>컴퓨터활용능력 1급 <span>2024.09</span></li>
+          <li>OPIc 영어 IH <span>2026.10</span></li>
+        </ul>
+      </div>
+      <div class="row">
+        <h3>학력</h3>
+        <ul>
+          <li>전남대학교 빅데이터융합학과 · 소프트웨어공학 부전공, 학점 3.88 / 4.5 <span>2021.03 ~ 2027.02 졸업 예정</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="contact">
+  <div class="wrap">
+    <h2>가장 먼저 배우고,<br>맡은 일은 끝까지 해내겠습니다.</h2>
+    <div class="links">
+      <a class="p" href="mailto:whdgml9404@gmail.com">whdgml9404@gmail.com</a>
+      <a href="https://github.com/ParkjongE">GitHub · ParkjongE</a>
+    </div>
+    <p class="small">이 페이지의 숫자는 프로젝트 기록에서 가져왔고, 측정한 방법을 함께 적었습니다.</p>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
